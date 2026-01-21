@@ -1,7 +1,7 @@
-import React, { useRef, useEffect } from 'react';
-import { View, Text, StyleSheet, Image, ScrollView, TouchableOpacity, Linking, Animated, Dimensions } from 'react-native';
+import { useEffect, useRef } from 'react';
+import { Animated, Dimensions, Image, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { LinearGradient } from 'expo-linear-gradient';
+
 import { StatusBar } from 'expo-status-bar';
 
 const { width } = Dimensions.get('window');
@@ -32,43 +32,38 @@ const HomeScreen = () => {
     return (
         <View style={styles.mainContainer}>
             <StatusBar style="light" />
-            <LinearGradient
-                colors={['#0f2027', '#203a43', '#2c5364']}
-                style={styles.background}
+            <View
+                style={[styles.background, { backgroundColor: '#0f2027' }]}
             />
-            
+
             <SafeAreaView style={styles.safeArea}>
                 <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-                    
+
                     <Animated.View style={[styles.content, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
-                        
+
                         {/* Header Badge */}
                         <View style={styles.badgeContainer}>
-                            <LinearGradient
-                                colors={['#11998e', '#38ef7d']}
-                                start={{ x: 0, y: 0 }}
-                                end={{ x: 1, y: 1 }}
-                                style={styles.statusBadge}
+                            <View
+                                style={[styles.statusBadge, { backgroundColor: '#11998e' }]}
                             >
                                 <Text style={styles.statusText}>AVAILABLE FOR WORK</Text>
-                            </LinearGradient>
+                            </View>
                         </View>
 
                         {/* Profile Section */}
                         <View style={styles.profileSection}>
                             <View style={styles.imageWrapper}>
-                                <LinearGradient
-                                    colors={['#00ff9d', '#00b8ff']}
-                                    style={styles.imageBorder}
+                                <View
+                                    style={[styles.imageBorder, { backgroundColor: '#00ff9d' }]}
                                 >
-                                    <Image 
-                                        source={require('../assets/images/anhdaidien.jpg')} 
+                                    <Image
+                                        source={require('../assets/images/anhdaidien.jpg')}
                                         style={styles.profileImage}
                                         resizeMode="cover"
                                     />
-                                </LinearGradient>
+                                </View>
                             </View>
-                            
+
                             <Text style={styles.name}>Trần Hoàng Phúc Quân</Text>
                             <Text style={styles.role}>Penetration Tester</Text>
                             <Text style={styles.slogan}>Phát Hiện • Khai Thác • Báo Cáo Lỗ Hổng</Text>
@@ -88,8 +83,8 @@ const HomeScreen = () => {
                             </Text>
                         </View>
 
-                         {/* Info Grid */}
-                         <View style={styles.gridContainer}>
+                        {/* Info Grid */}
+                        <View style={styles.gridContainer}>
                             <View style={styles.gridItem}>
                                 <Text style={styles.gridLabel}>MSSV</Text>
                                 <Text style={styles.gridValue}>23110146</Text>
@@ -104,26 +99,22 @@ const HomeScreen = () => {
                         <Text style={styles.sectionTitle}>Kỹ Năng Chính</Text>
                         <View style={styles.skillsContainer}>
                             {['Web Security', 'Cloud Security', 'Reverse Eng', 'Cryptography', 'Python', 'Linux'].map((skill, index) => (
-                                <LinearGradient
+                                <View
                                     key={index}
-                                    colors={['rgba(255,255,255,0.1)', 'rgba(255,255,255,0.05)']}
-                                    style={styles.skillChip}
+                                    style={[styles.skillChip, { backgroundColor: 'rgba(255,255,255,0.1)' }]}
                                 >
                                     <Text style={styles.skillText}>{skill}</Text>
-                                </LinearGradient>
+                                </View>
                             ))}
                         </View>
 
                         {/* CTA Button */}
                         <TouchableOpacity onPress={openBlog} activeOpacity={0.8}>
-                            <LinearGradient
-                                colors={['#00ff9d', '#00b8ff']}
-                                start={{ x: 0, y: 0 }}
-                                end={{ x: 1, y: 0 }}
-                                style={styles.ctaButton}
+                            <View
+                                style={[styles.ctaButton, { backgroundColor: '#00ff9d' }]}
                             >
-                                <Text style={styles.ctaText}>XEM PORTFOLIO</Text>
-                            </LinearGradient>
+                                <Text style={styles.ctaText}>XEM BLOG CỦA TÔI</Text>
+                            </View>
                         </TouchableOpacity>
 
                         <Text style={styles.footerLink}>https://phucquan.github.io/</Text>

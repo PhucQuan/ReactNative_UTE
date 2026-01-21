@@ -1,6 +1,5 @@
-import React, { useEffect, useRef } from 'react';
-import { View, Image, StyleSheet, Text, Animated, Dimensions } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { useEffect, useRef } from 'react';
+import { Animated, Dimensions, Image, StyleSheet, Text, View } from 'react-native';
 
 const { width } = Dimensions.get('window');
 
@@ -26,15 +25,14 @@ const IntroScreen = ({ navigation }) => {
     // Navigation Timer
     const timer = setTimeout(() => {
       navigation.replace('Home');
-    }, 10000); 
+    }, 10000);
 
     return () => clearTimeout(timer);
   }, [navigation]);
 
   return (
-    <LinearGradient
-      colors={['#0f2027', '#203a43', '#2c5364']}
-      style={styles.container}
+    <View
+      style={[styles.container, { backgroundColor: '#0f2027' }]}
     >
       <Animated.View style={[
         styles.contentContainer,
@@ -43,12 +41,12 @@ const IntroScreen = ({ navigation }) => {
           transform: [{ scale: scaleAnim }]
         }
       ]}>
-        
+
         <View style={styles.imageWrapper}>
-           {/* Glow Effect */}
-           <View style={styles.glow} />
-           <Image
-            source={require('../assets/images/anhdaidien.jpg')} 
+          {/* Glow Effect */}
+          <View style={styles.glow} />
+          <Image
+            source={require('../assets/images/anhdaidien.jpg')}
             style={styles.logo}
             resizeMode="cover"
           />
@@ -58,12 +56,12 @@ const IntroScreen = ({ navigation }) => {
         <Text style={styles.subtitle}>Welcome to my creative space</Text>
 
         <View style={styles.loadingBarContainer}>
-           <View style={styles.loadingBar} />
+          <View style={styles.loadingBar} />
         </View>
         <Text style={styles.loadingText}>Loading assets...</Text>
 
       </Animated.View>
-    </LinearGradient>
+    </View>
   );
 };
 
